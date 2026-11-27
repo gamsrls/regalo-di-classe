@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0f1d"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Regalo di Classe — Contribuisci</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fbbf24'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23221305' font-family='Arial' font-weight='bold'%3E%E2%82%AC%3C/text%3E%3C/svg%3E"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background:
+      radial-gradient(1100px 550px at 85% -10%, rgba(251,191,36,0.09), transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, rgba(52,211,153,0.08), transparent 60%),
+      #0a0f1d;
+    color: #e2e8f0;
+    overscroll-behavior-y: contain;
+  }
+  .card { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); border-radius: 1.25rem; backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.13); border-radius: 0.75rem; padding: 0.7rem 0.95rem; font-size: 16px; color: #f1f5f9; outline: none; transition: border-color .2s, box-shadow .2s; width: 100%; }
+  .input::placeholder { color: #64748b; }
+  .input:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.16); }
+  .btn-primary { background: linear-gradient(135deg,#fcd34d,#f59e0b); color: #221503; font-weight: 800; padding: 0.85rem 1.2rem; border-radius: 0.9rem; font-size: 1rem; transition: transform .15s, filter .15s; box-shadow: 0 6px 18px rgba(245,158,11,0.28); white-space: nowrap; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .btn-ghost { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.11); color: #cbd5e1; font-weight: 700; padding: 0.6rem 0.95rem; border-radius: 0.75rem; font-size: 0.85rem; transition: background .2s, color .2s; cursor: pointer; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.11); color: #fff; }
+  .btn-ghost:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-danger-ghost { background: rgba(251,113,133,0.08); border: 1px solid rgba(251,113,133,0.28); color: #fda4af; font-weight: 700; padding: 0.6rem 0.95rem; border-radius: 0.75rem; font-size: 0.85rem; cursor: pointer; }
+  .btn-icon { background: rgba(251,113,133,0.10); color: #fda4af; border: 1px solid rgba(251,113,133,0.22); padding: 0.6rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .badge { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em; padding: 0.2rem 0.5rem; border-radius: 999px; text-transform: uppercase; }
+  .badge-emerald { background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.25); }
+  .badge-amber   { background: rgba(251,191,36,0.14);  color: #fcd34d; border: 1px solid rgba(251,191,36,0.25); }
+  .badge-rose    { background: rgba(251,113,133,0.14); color: #fda4af; border: 1px solid rgba(251,113,133,0.25); }
+  .segmented { display: flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.8rem; padding: 0.25rem; gap: 0.25rem; }
+  .segmented button { padding: 0.4rem 0.75rem; border-radius: 0.6rem; font-weight: 800; font-size: 0.75rem; color: #94a3b8; transition: all .2s; border: none; cursor: pointer; background: transparent; }
+  .segmented button.active { background: #fbbf24; color: #221503; }
+  .step { display: none; }
+  .step.active { display: block; animation: fadeUp .35s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .pop { animation: pop .5s ease both; }
+  @keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(120px) rotate(720deg); opacity: 0; } }
+  .confetti { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: confetti 1.2s ease-out forwards; pointer-events: none; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.18); transition: all .25s; }
+  .dot.active { background: #fbbf24; width: 22px; }
+  .dot.done { background: #34d399; }
+  .chip { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; font-weight: 700; padding: 0.5rem 0.85rem; border-radius: 999px; font-size: 0.8rem; cursor: pointer; transition: all .15s; }
+  .chip:hover { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.35); color: #fcd34d; }
+  .chip.selected { background: #fbbf24; color: #221503; border-color: #fbbf24; }
+  .chart-canvas { position: absolute; inset: 0; touch-action: none; }
+  #tooltip { position: absolute; pointer-events: none; display: none; background: rgba(8,12,24,0.92); border: 1px solid rgba(255,255,255,0.14); padding: 0.5rem 0.75rem; border-radius: 0.75rem; font-size: 0.78rem; color: #e2e8f0; box-shadow: 0 12px 30px rgba(0,0,0,0.55); z-index: 30; white-space: nowrap; transform: translateY(-100%); }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { opacity: .45; }
+  ::selection { background: rgba(251,191,36,0.35); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body class="min-h-screen antialiased">
+
+<div class="pointer-events-none fixed inset-0" aria-hidden="true">
+  <div class="absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-amber-400/10 blur-[130px]"></div>
+  <div class="absolute top-1/3 -left-44 w-[460px] h-[460px] rounded-full bg-emerald-400/10 blur-[130px]"></div>
+</div>
+
+<div class="relative max-w-md mx-auto px-4 pt-6 pb-32">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between gap-3 mb-5">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/25">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#221503" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-black text-white tracking-tight leading-tight">Regalo di Classe</h1>
+        <p class="text-xs text-slate-400">Raccolta fondi per il regalo</p>
+      </div>
+    </div>
+    <button id="btnAdminToggle" class="btn-ghost text-xs px-3 py-2" type="button" aria-label="Gestione">⚙️ Gestione</button>
+  </header>
+
+  <!-- Progress dots (funnel only) -->
+  <div id="dotsWrap" class="flex items-center justify-center gap-2 mb-5">
+    <span class="dot" data-dot="0"></span>
+    <span class="dot" data-dot="1"></span>
+    <span class="dot" data-dot="2"></span>
+    <span class="dot" data-dot="3"></span>
+  </div>
+
+  <!-- ============ FUNNEL ============ -->
+  <main id="funnelView">
+
+    <!-- Step 0: Welcome -->
+    <section class="step active" data-step="0">
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-3">🎁</div>
+        <h2 class="text-2xl font-black text-white">Contribuisci al regalo della classe</h2>
+        <p class="text-sm text-slate-400 mt-2 max-w-xs mx-auto">Ogni contributo conta. In pochi tap segni il tuo versamento e vedi l'avanzamento della raccolta.</p>
+      </div>
+
+      <div class="card p-4 mb-3">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Avanzamento raccolta</p>
+        <div class="flex items-end justify-between gap-2">
+          <p id="wCollected" class="text-2xl font-black text-emerald-300">€ 0,00</p>
+          <p id="wPct" class="text-sm font-extrabold text-amber-300">0%</p>
+        </div>
+        <div class="h-3 mt-2 rounded-full bg-slate-800/80 overflow-hidden">
+          <div id="wBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 transition-all duration-700" style="width:0%"></div>
+        </div>
+        <p id="wHint" class="text-xs text-slate-400 mt-2">Aggiungi i compagni per iniziare la raccolta.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <div class="card p-3 text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Previsto</p>
+          <p id="wTarget" class="text-base font-black text-white mt-1">€ 0</p>
+        </div>
+        <div class="card p-3 text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Incassato</p>
+          <p id="wCollected2" class="text-base font-black text-emerald-300 mt-1">€ 0</p>
+        </div>
+        <div class="card p-3 text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Mancante</p>
+          <p id="wMissing" class="text-base font-black text-rose-300 mt-1">€ 0</p>
+        </div>
+      </div>
+
+      <button id="btnStart" class="btn-primary w-full py-4 text-lg" type="button">Contribuisci ora →</button>
+      <p class="text-center text-xs text-slate-500 mt-3">I dati sono salvati solo su questo dispositivo.</p>
+    </section>
+
+    <!-- Step 1: Who are you -->
+    <section class="step" data-step="1">
+      <button class="btn-ghost mb-4 text-xs" data-back type="button">← Indietro</button>
+      <h2 class="text-xl font-black text-white mb-1">Chi sei?</h2>
+      <p class="text-sm text-slate-400 mb-4">Seleziona il tuo nome dalla lista. Se non ci sei, aggiungiti.</p>
+
+      <div id="peopleList" class="grid gap-2 mb-4"></div>
+      <div id="peopleEmpty" class="card p-6 text-center mb-4" style="display:none">
+        <p class="font-bold text-slate-300">Nessun compagno inserito</p>
+        <p class="text-xs text-slate-500 mt-1">Aggiungiti tu per primo.</p>
+      </div>
+
+      <div class="card p-4">
+        <p class="font-bold text-white mb-3 text-sm">Non trovi il tuo nome? Aggiungiti</p>
+        <form id="selfAddForm" class="flex flex-col gap-2" novalidate>
+          <input id="selfName" type="text" maxlength="40" placeholder="Nome e cognome" class="input" required aria-label="Il tuo nome">
+          <input id="selfTarget" type="number" min="0.5" step="0.5" placeholder="Quota prevista (€)" class="input" required aria-label="Quota prevista">
+          <button type="submit" class="btn-primary">Aggiungimi e continua</button>
+        </form>
+        <p id="selfError" class="text-rose-400 text-xs font-bold mt-2 min-h-4" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Step 2: Amount -->
+    <section class="step" data-step="2">
+      <button class="btn-ghost mb-4 text-xs" data-back type="button">← Indietro</button>
+      <h2 class="text-xl font-black text-white mb-1">Quanto vuoi dare?</h2>
+      <p id="amountSubtitle" class="text-sm text-slate-400 mb-4">Scegli l'importo del tuo contributo.</p>
+
+      <div class="card p-4 mb-4">
+        <div class="flex items-center gap-3 mb-3">
+          <div id="amountAvatar" class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <p id="amountName" class="font-bold text-white truncate"></p>
+            <p class="text-xs text-slate-400">Previsto <span id="amountTarget" class="text-slate-200 font-bold"></span> · Già versato <span id="amountCollected" class="text-emerald-300 font-bold"></span></p>
+          </div>
+        </div>
+        <div class="h-2 bg-slate-700/60 rounded-full overflow-hidden">
+          <div id="amountBar" class="h-full rounded-full transition-all duration-500" style="width:0%"></div>
+        </div>
+        <p id="amountRemaining" class="text-xs text-amber-300 font-bold mt-2"></p>
+      </div>
+
+      <div class="card p-4 mb-4">
+        <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Importo (€)</label>
+        <input id="amountInput" type="number" min="0.01" step="0.5" placeholder="0,00" class="input mt-2 text-2xl font-black text-center" required aria-label="Importo del pagamento">
+        <div id="amountChips" class="flex flex-wrap gap-2 mt-3"></div>
+        <p id="amountError" class="text-rose-400 text-xs font-bold mt-2 min-h-4" role="alert"></p>
+      </div>
+
+      <button id="btnToConfirm" class="btn-primary w-full py-4 text-lg" type="button">Continua →</button>
+    </section>
+
+    <!-- Step 3: Confirm -->
+    <section class="step" data-step="3">
+      <button class="btn-ghost mb-4 text-xs" data-back type="button">← Modifica importo</button>
+      <h2 class="text-xl font-black text-white mb-1">Conferma il pagamento</h2>
+      <p class="text-sm text-slate-400 mb-4">Controlla i dati prima di confermare.</p>
+
+      <div class="card p-5 mb-4">
+        <div class="flex items-center gap-3 mb-4">
+          <div id="confAvatar" class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <p id="confName" class="font-bold text-white truncate"></p>
+            <p class="text-xs text-slate-400">Regalo di Classe</p>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-4 space-y-2">
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Importo versato</span>
+            <span id="confAmount" class="font-black text-amber-300 text-lg"></span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Nuovo totale incassato</span>
+            <span id="confNewCollected" class="font-bold text-emerald-300"></span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-400">Avanzamento</span>
+            <span id="confPct" class="font-bold text-white"></span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnConfirmPay" class="btn-primary w-full py-4 text-lg" type="button">✅ Conferma pagamento</button>
+      <p class="text-center text-xs text-slate-500 mt-3">Segnando come pagato aggiorni la raccolta per tutti.</p>
+    </section>
+
+    <!-- Step 4: Thanks -->
+    <section class="step" data-step="4">
+      <div id="thanksWrap" class="text-center py-6 relative">
+        <div id="confettiBox" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        <div class="text-6xl mb-4 pop">🎉</div>
+        <h2 class="text-2xl font-black text-white">Grazie!</h2>
+        <p id="thanksMsg" class="text-sm text-slate-300 mt-2 max-w-xs mx-auto"></p>
+
+        <div class="card p-4 mt-6 text-left">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Stato raccolta</p>
+          <div class="flex items-end justify-between gap-2">
+            <p id="tCollected" class="text-2xl font-black text-emerald-300">€ 0,00</p>
+            <p id="tPct" class="text-sm font-extrabold text-amber-300">0%</p>
+          </div>
+          <div class="h-3 mt-2 rounded-full bg-slate-800/80 overflow-hidden">
+            <div id="tBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 transition-all duration-700" style="width:0%"></div>
+          </div>
+          <p id="tHint" class="text-xs text-slate-400 mt-2"></p>
+        </div>
+
+        <div class="flex flex-col gap-2 mt-6">
+          <button id="btnShare" class="btn-ghost w-full" type="button">📤 Condividi</button>
+          <button id="btnAgain" class="btn-primary w-full" type="button">Contribuisci ancora</button>
+          <button id="btnHome" class="btn-ghost w-full" type="button">Torna all'inizio</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="adminView" class="hidden">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-black text-white">Gestione</h2>
+      <button id="btnBackFunnel" class="btn-ghost text-xs px-3 py-2" type="button">← Funnel</button>
+    </div>
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 gap-2 mb-3">
+      <div class="card p-3">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Previsto</p>
+        <p id="aTarget" class="text-lg font-black text-white mt-1">€ 0,00</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Incassato</p>
+        <p id="aCollected" class="text-lg font-black text-emerald-300 mt-1">€ 0,00</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Mancante</p>
+        <p id="aMissing" class="text-lg font-black text-rose-300 mt-1">€ 0,00</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Copertura</p>
+        <p id="aPct" class="text-lg font-black text-amber-300 mt-1">0%</p>
+      </div>
+    </section>
+
+    <section class="card p-4 mb-3">
+      <div class="flex items-center justify-between gap-3">
+        <p class="font-bold text-white text-sm">Avanzamento complessivo</p>
+        <p id="aProgressPct" class="text-sm font-extrabold text-amber-300">0%</p>
+      </div>
+      <div class="h-3 mt-2 rounded-full bg-slate-800/80 overflow-hidden">
+        <div id="aProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 transition-all duration-700" style="width:0%"></div>
+      </div>
+      <p id="aProgressHint" class="text-xs text-slate-400 mt-2"></p>
+    </section>
+
+    <!-- Add form -->
+    <section class="card p-4 mb-3">
+      <h3 class="font-extrabold text-white mb-3 text-sm">Aggiungi un compagno</h3>
+      <form id="aAddForm" class="flex flex-col gap-2" novalidate>
+        <input id="aInputName" type="text" maxlength="40" placeholder="Nome e cognome" class="input" required aria-label="Nome">
+        <input id="aInputTarget" type="number" min="0.5" step="0.5" placeholder="Quota prevista (€)" class="input" required aria-label="Quota">
+        <button type="submit" class="btn-primary">Aggiungi</button>
+      </form>
+      <p id="aFormError" class="text-rose-400 text-xs font-bold mt-2 min-h-4" role="alert"></p>
+    </section>
+
+    <div class="flex gap-2 mb-3">
+      <button id="aBtnDemo" class="btn-ghost flex-1 text-xs" type="button">Dati demo</button>
+      <button id="aBtnClear" class="btn-danger-ghost flex-1 text-xs" type="button">Svuota tutto</button>
+    </div>
+
+    <!-- List -->
+    <section class="mb-3">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-extrabold text-white">Compagni <span id="aCountBadge" class="ml-1 text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/25 rounded-full px-2 py-0.5 align-middle">0</span></h3>
+      </div>
+      <div id="aList" class="grid gap-3"></div>
+      <div id="aEmptyState" class="card p-8 flex-col items-center justify-center text-center gap-2" style="display:none">
+        <p class="font-bold text-slate-300 text-sm">Nessun compagno inserito</p>
+      </div>
+    </section>
+
+    <!-- Chart (collapsible) -->
+    <section class="card p-4 mb-3">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-extrabold text-white text-sm">Grafico 3D</h3>
+        <div class="flex items-center gap-2">
+          <div class="segmented" role="tablist">
+            <button data-amode="totals" class="active" type="button">Totali</button>
+            <button data-amode="classmates" type="button">Per compagno</button>
+          </div>
+          <button id="aBtnResetView" class="btn-ghost text-xs px-2 py-1" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="chart3d" class="relative h-[260px] rounded-xl bg-[#0d1526] border border-white/5 overflow-hidden">
+        <div id="chartOverlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-6 gap-2 text-slate-400">
+          <p class="font-bold text-slate-300 text-sm">Nessun dato da mostrare</p>
+          <p class="text-xs max-w-xs">Aggiungi i compagni per vedere il grafico.</p>
+        </div>
+        <div id="tooltip"></div>
+      </div>
+      <div id="legend" class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs font-semibold text-slate-300"></div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 mt-6">Dati salvati solo nel tuo browser · Regalo di Classe</footer>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_KEY = 'regalo-classe-v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = loadState();
+  var chartMode = 'totals';
+  var currentStep = 0;
+  var selectedId = null;
+  var pendingAmount = 0;
+
+  var eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+  function fmt(n) { return eur.format(n); }
+  function fmtShort(n) { return '€ ' + Number(n).toFixed(0); }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return { classmates: [] };
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.classmates)) return { classmates: [] };
+      return {
+        classmates: parsed.classmates.filter(function (c) {
+          return c && typeof c.name === 'string' && isFinite(c.target);
+        }).map(function (c) {
+          return { id: c.id || uid(), name: c.name, target: Number(c.target) || 0, collected: Math.min(Number(c.collected) || 0, Number(c.target) || 0) };
+        })
+      };
+    } catch (e) { return { classmates: [] }; }
+  }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+
+  function computeTotals() {
+    var target = 0, collected = 0, remainingCount = 0;
+    state.classmates.forEach(function (c) {
+      target += c.target;
+      collected += Math.min(c.collected, c.target);
+      if (c.collected < c.target) remainingCount++;
+    });
+    var pct = target > 0 ? Math.round(collected / target * 100) : 0;
+    return { target: target, collected: collected, missing: Math.max(0, target - collected), pct: pct, remainingCount: remainingCount };
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function avatarColor(name) {
+    var colors = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa', '#fb7185', '#2dd4bf', '#facc15'];
+    var h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return colors[h % colors.length];
+  }
+  function initialsOf(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
+  }
+  function avatarHTML(name, size) {
+    var color = avatarColor(name);
+    return '<div class="rounded-2xl flex items-center justify-center font-extrabold shrink-0" style="width:' + size + 'px;height:' + size + 'px;background:' + color + '22;color:' + color + ';font-size:' + (size * 0.38) + 'px">' + escapeHTML(initialsOf(name)) + '</div>';
+  }
+
+  var DEMO = [
+    { name: 'Giulia Rossi',   target: 20, collected: 20 },
+    { name: 'Marco Bianchi',  target: 20, collected: 12 },
+    { name: 'Sofia Verdi',    target: 20, collected: 20 },
+    { name: 'Luca Ferrari',   target: 20, collected: 0 },
+    { name: 'Emma Colombo',   target: 20, collected: 10 },
+    { name: 'Noah Ricci',     target: 20, collected: 20 },
+    { name: 'Alice Greco',    target: 20, collected: 5 },
+    { name: 'Elia Marchetti', target: 20, collected: 20 }
+  ];
+
+  // ---------- Funnel navigation ----------
+  function showStep(n) {
+    currentStep = n;
+    document.querySelectorAll('#funnelView .step').forEach(function (s) {
+      s.classList.toggle('active', Number(s.dataset.step) === n);
+    });
+    document.querySelectorAll('[data-dot]').forEach(function (d) {
+      var i = Number(d.dataset.dot);
+      d.classList.remove('active', 'done');
+      if (i === n) d.classList.add('active');
+      else if (i < n) d.classList.add('done');
+    });
+    // hide dots on thanks? keep
+    if (n === 4) $('dotsWrap').style.opacity = '0.4';
+    else $('dotsWrap').style.opacity = '1';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderFunnelWelcome() {
+    var t = computeTotals();
+    $('wCollected').textContent = fmt(t.collected);
+    $('wPct').textContent = t.pct + '%';
+    $('wBar').style.width = Math.min(100, t.pct) + '%';
+    $('wTarget').textContent = fmtShort(t.target);
+    $('wCollected2').textContent = fmtShort(t.collected);
+    $('wMissing').textContent = fmtShort(t.missing);
+    $('wHint').textContent = t.target <= 0
+      ? 'Aggiungi i compagni per iniziare la raccolta.'
+      : t.missing <= 0
+        ? 'Raccolta completa: il regalo è pronto! 🎉'
+        : 'Mancano ' + fmt(t.missing) + ' · ' + t.remainingCount + ' ' + (t.remainingCount === 1 ? 'compagno' : 'compagni') + ' da incassare';
+  }
+
+  function renderPeopleList() {
+    var list = $('peopleList');
+    var empty = $('peopleEmpty');
+    if (!state.classmates.length) {
+      list.innerHTML = '';
+      empty.style.display = 'flex';
+      return;
+    }
+    empty.style.display = 'none';
+    list.innerHTML = state.classmates.map(function (c) {
+      var pct = c.target > 0 ? Math.min(100, Math.round(c.collected / c.target * 100)) : 0;
+      var status = (c.target > 0 && c.collected >= c.target) ? 'paid' : (c.collected > 0 ? 'partial' : 'unpaid');
+      var badge = status === 'paid' ? ['badge-emerald', 'Pagato'] : status === 'partial' ? ['badge-amber', 'Parziale'] : ['badge-rose', 'Da incassare'];
+      var barColor = status === 'paid' ? '#34d399' : status === 'partial' ? '#fbbf24' : '#475569';
+      return '' +
+      '<button type="button" data-pick="' + c.id + '" class="card p-3 flex items-center gap-3 text-left w-full active:scale-[0.98] transition-transform">' +
+        avatarHTML(c.name, 40) +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<h3 class="font-bold text-white truncate text-sm">' + escapeHTML(c.name) + '</h3>' +
+            '<span class="badge ' + badge[0] + ' shrink-0">' + badge[1] + '</span>' +
+          '</div>' +
+          '<p class="text-xs text-slate-400 mt-0.5">Previsto ' + fmt(c.target) + ' · Versato ' + fmt(c.collected) + '</p>' +
+          '<div class="h-1.5 bg-slate-700/60 rounded-full mt-1.5 overflow-hidden">' +
+            '<div class="h-full rounded-full transition-all duration-500" style="width:' + pct + '%;background:' + barColor + '"></div>' +
+          '</div>' +
+        '</div>' +
+        '<span class="text-slate-500 text-lg">›</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderAmountStep() {
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    if (!c) { showStep(1); return; }
+    var pct = c.target > 0 ? Math.min(100, Math.round(c.collected / c.target * 100)) : 0;
+    var status = (c.target > 0 && c.collected >= c.target) ? 'paid' : (c.collected > 0 ? 'partial' : 'unpaid');
+    var barColor = status === 'paid' ? '#34d399' : status === 'partial' ? '#fbbf24' : '#475569';
+    $('amountName').textContent = c.name;
+    $('amountTarget').textContent = fmt(c.target);
+    $('amountCollected').textContent = fmt(c.collected);
+    $('amountBar').style.width = pct + '%';
+    $('amountBar').style.background = barColor;
+    var remaining = Math.max(0, c.target - c.collected);
+    $('amountRemaining').textContent = remaining <= 0 ? '✅ Già completamente versato' : 'Rimanente da versare: ' + fmt(remaining);
+    $('amountSubtitle').textContent = 'Ciao ' + c.name.split(' ')[0] + '! Quanto vuoi contribuire?';
+
+    // chips
+    var chips = [];
+    if (remaining > 0) {
+      chips.push({ label: 'Tutto (' + fmt(remaining) + ')', value: remaining });
+      if (remaining > 1) chips.push({ label: 'Metà (' + fmt(Math.round(remaining / 2 * 100) / 100) + ')', value: Math.round(remaining / 2 * 100) / 100 });
+    }
+    chips.push({ label: '€ 5', value: 5 });
+    chips.push({ label: '€ 10', value: 10 });
+    chips.push({ label: '€ 20', value: 20 });
+    // dedupe by value
+    var seen = {};
+    var uniq = chips.filter(function (ch) { if (seen[ch.value]) return false; seen[ch.value] = true; return true; });
+    $('amountChips').innerHTML = uniq.map(function (ch) {
+      return '<button type="button" class="chip" data-chip="' + ch.value + '">' + escapeHTML(ch.label) + '</button>';
+    }).join('');
+    $('amountInput').value = pendingAmount > 0 ? pendingAmount : (remaining > 0 ? remaining : '');
+    $('amountError').textContent = '';
+  }
+
+  // fix avatar container: make a stable wrapper
+  // We'll instead set avatar by replacing outerHTML carefully. To avoid fragility, change approach: render avatar into a container div.
+  // (handled below by patching HTML mentally: amountAvatar is a div with id; we replace its innerHTML? avatarHTML returns full div. Let's just set style on existing div.)
+
+  function setAvatar(elId, name, size) {
+    var el = $(elId);
+    if (!el) return;
+    var color = avatarColor(name);
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.background = color + '22';
+    el.style.color = color;
+    el.style.fontSize = (size * 0.38) + 'px';
+    el.textContent = initialsOf(name);
+    el.className = 'rounded-2xl flex items-center justify-center font-extrabold shrink-0';
+  }
+
+  // patch renderAmountStep avatar usage by overriding after define
+  var _origRenderAmount = renderAmountStep;
+  renderAmountStep = function () {
+    _origRenderAmount();
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    if (c) setAvatar('amountAvatar', c.name, 48);
+  };
+
+  function renderConfirmStep() {
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    if (!c) { showStep(1); return; }
+    var newCollected = Math.min(c.target, Math.round((c.collected + pendingAmount) * 100) / 100);
+    var t = computeTotals();
+    // projected totals
+    var projCollected = t.collected + (newCollected - c.collected);
+    var projTarget = t.target;
+    var projPct = projTarget > 0 ? Math.round(projCollected / projTarget * 100) : 0;
+    setAvatar('confAvatar', c.name, 48);
+    $('confName').textContent = c.name;
+    $('confAmount').textContent = fmt(pendingAmount);
+    $('confNewCollected').textContent = fmt(newCollected) + ' / ' + fmt(c.target);
+    $('confPct').textContent = projPct + '%';
+  }
+
+  function renderThanksStep() {
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    var msg = c
+      ? 'Il tuo contributo di ' + fmt(pendingAmount) + ' per ' + c.name + ' è stato registrato. Grazie di cuore! 💛'
+      : 'Grazie per il tuo contributo! 💛';
+    $('thanksMsg').textContent = msg;
+    var t = computeTotals();
+    $('tCollected').textContent = fmt(t.collected);
+    $('tPct').textContent = t.pct + '%';
+    $('tBar').style.width = Math.min(100, t.pct) + '%';
+    $('tHint').textContent = t.missing <= 0
+      ? 'Raccolta completa: il regalo è pronto! 🎉'
+      : 'Mancano ' + fmt(t.missing) + ' per completare il regalo.';
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    var box = $('confettiBox');
+    box.innerHTML = '';
+    var colors = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa'];
+    for (var i = 0; i < 28; i++) {
+      var el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.top = (Math.random() * 20) + '%';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDelay = (Math.random() * 0.4) + 's';
+      el.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      box.appendChild(el);
+    }
+  }
+
+  // ---------- Admin ----------
+  function renderAdmin() {
+    var t = computeTotals();
+    $('aTarget').textContent = fmt(t.target);
+    $('aCollected').textContent = fmt(t.collected);
+    $('aMissing').textContent = fmt(t.missing);
+    $('aPct').textContent = t.pct + '%';
+    $('aProgressBar').style.width = Math.min(100, t.pct) + '%';
+    $('aProgressPct').textContent = t.pct + '%';
+    $('aProgressHint').textContent = t.target <= 0
+      ? 'Aggiungi i compagni per iniziare la raccolta.'
+      : t.missing <= 0
+        ? 'Raccolta completa: il regalo è pronto.'
+        : 'Mancano ' + fmt(t.missing) + ' · ' + t.remainingCount + ' ' + (t.remainingCount === 1 ? 'compagno' : 'compagni') + ' da incassare';
+    $('aCountBadge').textContent = state.classmates.length;
+
+    // list
+    var list = $('aList');
+    var empty = $('aEmptyState');
+    if (!state.classmates.length) {
+      list.innerHTML = '';
+      empty.style.display = 'flex';
+    } else {
+      empty.style.display = 'none';
+      list.innerHTML = state.classmates.map(adminCardHTML).join('');
+    }
+    updateLegend();
+    if (window.__chart) window.__chart.rebuild();
+  }
+
+  function adminCardHTML(c) {
+    var pct = c.target > 0 ? Math.min(100, Math.round(c.collected / c.target * 100)) : 0;
+    var status = (c.target > 0 && c.collected >= c.target) ? 'paid' : (c.collected > 0 ? 'partial' : 'unpaid');
+    var badge = status === 'paid' ? ['badge-emerald', 'Pagato'] : status === 'partial' ? ['badge-amber', 'Parziale'] : ['badge-rose', 'Da incassare'];
+    var barColor = status === 'paid' ? '#34d399' : status === 'partial' ? '#fbbf24' : '#475569';
+    var color = avatarColor(c.name);
+    return '' +
+    '<article class="card p-4 flex flex-col gap-3" data-id="' + c.id + '">' +
+      '<div class="flex items-start gap-3">' +
+        '<div class="w-10 h-10 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background:' + color + '22;color:' + color + '">' + escapeHTML(initialsOf(c.name)) + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<h3 class="font-bold text-white truncate text-sm">' + escapeHTML(c.name) + '</h3>' +
+            '<span class="badge ' + badge[0] + ' shrink-0">' + badge[1] + '</span>' +
+          '</div>' +
+          '<p class="text-xs text-slate-400 mt-1">Previsto <span class="text-slate-200 font-bold">' + fmt(c.target) + '</span> · Incassato <span class="text-emerald-300 font-bold">' + fmt(c.collected) + '</span></p>' +
+          '<div class="h-1.5 bg-slate-700/60 rounded-full mt-2 overflow-hidden">' +
+            '<div class="h-full rounded-full transition-all duration-500" style="width:' + pct + '%;background:' + barColor + '"></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex items-center gap-2">' +
+        '<button data-action="pay" class="btn-primary flex-1 text-xs py-2" type="button">+ Pagamento</button>' +
+        '<button data-action="complete" class="btn-ghost text-xs py-2" type="button"' + (status === 'paid' ? ' disabled' : '') + '>Segna pagato</button>' +
+        '<button data-action="edit" class="btn-ghost text-xs py-2" type="button" aria-label="Modifica">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>' +
+        '</button>' +
+        '<button data-action="delete" class="btn-icon text-xs py-2" type="button" aria-label="Elimina">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<form class="pay-form hidden flex items-center gap-2" data-form="pay" style="display:none" novalidate>' +
+        '<input name="amount" type="number" min="0.01" step="0.5" placeholder="Importo €" class="input flex-1" required>' +
+        '<button type="submit" class="btn-primary text-xs py-2">OK</button>' +
+        '<button type="button" data-action="cancel" class="btn-ghost text-xs py-2">✕</button>' +
+      '</form>' +
+      '<form class="edit-form hidden flex-col gap-2" data-form="edit" style="display:none" novalidate>' +
+        '<div class="flex gap-2">' +
+          '<input name="target" type="number" min="0.5" step="0.5" value="' + c.target + '" class="input flex-1" required title="Quota prevista">' +
+          '<input name="collected" type="number" min="0" step="0.5" value="' + c.collected + '" class="input flex-1" required title="Incassato">' +
+        '</div>' +
+        '<div class="flex gap-2">' +
+          '<button type="submit" class="btn-primary flex-1 text-xs py-2">Salva</button>' +
+          '<button type="button" data-action="cancel" class="btn-ghost text-xs py-2">Annulla</button>' +
+        '</div>' +
+      '</form>' +
+    '</article>';
+  }
+
+  function toggleForm(card, type) {
+    var forms = card.querySelectorAll('.pay-form, .edit-form');
+    var target = card.querySelector(type === 'pay' ? '.pay-form' : '.edit-form');
+    var willOpen = target.style.display === 'none' || target.classList.contains('hidden');
+    forms.forEach(function (f) { f.classList.add('hidden'); f.style.display = 'none'; });
+    if (willOpen) {
+      target.classList.remove('hidden');
+      target.style.display = 'flex';
+      var inp = target.querySelector('input');
+      if (inp) { inp.focus(); if (inp.select) inp.select(); }
+    }
+  }
+
+  function updateLegend() {
+    var items = chartMode === 'totals'
+      ? [['#7c8db5', 'Previsto'], ['#34d399', 'Incassato'], ['#fb7185', 'Mancante']]
+      : [['#64748b', 'Quota prevista'], ['#34d399', 'Incassato']];
+    var legendEl = $('legend');
+    if (legendEl) legendEl.innerHTML = items.map(function (it) {
+      return '<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:' + it[0] + '"></span>' + it[1] + '</span>';
+    }).join('');
+  }
+
+  function renderAll() {
+    renderFunnelWelcome();
+    renderPeopleList();
+    renderAdmin();
+  }
+
+  // ---------- View switching ----------
+  function showFunnel() {
+    $('funnelView').classList.remove('hidden');
+    $('adminView').classList.add('hidden');
+    $('dotsWrap').classList.remove('hidden');
+    $('btnAdminToggle').textContent = '⚙️ Gestione';
+  }
+  function showAdmin() {
+    $('funnelView').classList.add('hidden');
+    $('adminView').classList.remove('hidden');
+    $('dotsWrap').classList.add('hidden');
+    $('btnAdminToggle').textContent = '← Funnel';
+    initChartIfNeeded();
+  }
+  var adminOpen = false;
+  $('btnAdminToggle').addEventListener('click', function () {
+    adminOpen = !adminOpen;
+    if (adminOpen) showAdmin(); else showFunnel();
+  });
+  $('btnBackFunnel').addEventListener('click', function () {
+    adminOpen = false; showFunnel();
+  });
+
+  // ---------- Funnel events ----------
+  $('btnStart').addEventListener('click', function () {
+    renderPeopleList();
+    showStep(1);
+  });
+
+  document.addEventListener('click', function (e) {
+    var pick = e.target.closest('[data-pick]');
+    if (pick) {
+      selectedId = pick.dataset.pick;
+      pendingAmount = 0;
+      renderAmountStep();
+      showStep(2);
+    }
+  });
+
+  $('selfAddForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('selfName').value.trim();
+    var target = parseFloat($('selfTarget').value);
+    $('selfError').textContent = '';
+    if (!name) { $('selfError').textContent = 'Inserisci il tuo nome.'; $('selfName').focus(); return; }
+    if (!isFinite(target) || target <= 0) { $('selfError').textContent = 'Inserisci una quota valida maggiore di zero.'; $('selfTarget').focus(); return; }
+    var c = { id: uid(), name: name, target: Math.round(target * 100) / 100, collected: 0 };
+    state.classmates.push(c);
+    save();
+    selectedId = c.id;
+    pendingAmount = 0;
+    $('selfName').value = ''; $('selfTarget').value = '';
+    renderAll();
+    renderAmountStep();
+    showStep(2);
+  });
+
+  $('amountChips').addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-chip]');
+    if (!chip) return;
+    $('amountInput').value = chip.dataset.chip;
+    document.querySelectorAll('#amountChips .chip').forEach(function (c) { c.classList.remove('selected'); });
+    chip.classList.add('selected');
+    $('amountError').textContent = '';
+  });
+
+  $('btnToConfirm').addEventListener('click', function () {
+    var amount = parseFloat($('amountInput').value);
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    if (!c) { showStep(1); return; }
+    if (!isFinite(amount) || amount <= 0) { $('amountError').textContent = 'Inserisci un importo valido maggiore di zero.'; $('amountInput').focus(); return; }
+    pendingAmount = Math.round(amount * 100) / 100;
+    renderConfirmStep();
+    showStep(3);
+  });
+
+  $('btnConfirmPay').addEventListener('click', function () {
+    var c = state.classmates.find(function (x) { return x.id === selectedId; });
+    if (!c) { showStep(1); return; }
+    c.collected = Math.min(c.target, Math.round((c.collected + pendingAmount) * 100) / 100);
+    save();
+    renderAll();
+    renderThanksStep();
+    showStep(4);
+  });
+
+  document.querySelectorAll('[data-back]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (currentStep === 2) { pendingAmount = parseFloat($('amountInput').value) || pendingAmount; showStep(1); }
+      else if (currentStep === 3) showStep(2);
+      else if (currentStep === 1) showStep(0);
+    });
+  });
+
+  $('btnAgain').addEventListener('click', function () {
+    pendingAmount = 0;
+    selectedId = null;
+    renderPeopleList();
+    showStep(1);
+  });
+  $('btnHome').addEventListener('click', function () {
+    pendingAmount = 0;
+    selectedId = null;
+    renderFunnelWelcome();
+    showStep(0);
+  });
+  $('btnShare').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: 'Regalo di Classe', text: 'Contribuisci al regalo della classe!', url: location.href }).catch(function () {});
+    } else {
+      // fallback: copy link
+      try { navigator.clipboard.writeText(location.href); alert('Link copiato negli appunti'); } catch (e) { alert(location.href); }
+    }
+  });
+
+  // ---------- Admin events ----------
+  $('aAddForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('aInputName').value.trim();
+    var target = parseFloat($('aInputTarget').value);
+    $('aFormError').textContent = '';
+    if (!name) { $('aFormError').textContent = 'Inserisci il nome del compagno.'; $('aInputName').focus(); return; }
+    if (!isFinite(target) || target <= 0) { $('aFormError').textContent = 'Inserisci una quota prevista valida maggiore di zero.'; $('aInputTarget').focus(); return; }
+    state.classmates.push({ id: uid(), name: name, target: Math.round(target * 100) / 100, collected: 0 });
+    save(); renderAll();
+    $('aInputName').value = ''; $('aInputTarget').value = ''; $('aInputName').focus();
+  });
+
+  $('aList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var card = e.target.closest('[data-id]');
+    if (!card) return;
+    var c = state.classmates.find(function (x) { return x.id === card.dataset.id; });
+    if (!c) return;
+    var action = btn.dataset.action;
+    if (action === 'pay') toggleForm(card, 'pay');
+    else if (action === 'edit') toggleForm(card, 'edit');
+    else if (action === 'cancel') {
+      card.querySelectorAll('.pay-form, .edit-form').forEach(function (f) { f.classList.add('hidden'); f.style.display = 'none'; });
+    }
+    else if (action === 'complete') { c.collected = c.target; save(); renderAll(); }
+    else if (action === 'delete') {
+      if (confirm('Rimuovere ' + c.name + ' dalla lista?')) {
+        state.classmates = state.classmates.filter(function (x) { return x.id !== c.id; });
+        save(); renderAll();
+      }
+    }
+  });
+
+  $('aList').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var card = form.closest('[data-id]');
+    var c = state.classmates.find(function (x) { return x.id === card.dataset.id; });
+    if (!c) return;
+    if (form.dataset.form === 'pay') {
+      var amount = parseFloat(form.elements.amount.value);
+      if (!isFinite(amount) || amount <= 0) { form.querySelector('input').focus(); return; }
+      c.collected = Math.min(c.target, Math.round((c.collected + amount) * 100) / 100);
+      save(); renderAll();
+    } else if (form.dataset.form === 'edit') {
+      var target = parseFloat(form.elements.target.value);
+      var collected = parseFloat(form.elements.collected.value);
+      if (!isFinite(target) || target <= 0) { form.elements.target.focus(); return; }
+      c.target = Math.round(target * 100) / 100;
+      c.collected = Math.max(0, Math.min(c.target, Math.round((isFinite(collected) ? collected : 0) * 100) / 100));
+      save(); renderAll();
+    }
+  });
+
+  $('aBtnDemo').addEventListener('click', function () {
+    if (state.classmates.length && !confirm('Sostituire i dati attuali con i dati di esempio?')) return;
+    state.classmates = DEMO.map(function (d) { return { id: uid(), name: d.name, target: d.target, collected: d.collected }; });
+    save(); renderAll();
+  });
+  $('aBtnClear').addEventListener('click', function () {
+    if (!state.classmates.length) return;
+    if (!confirm('Svuotare completamente la lista?')) return;
+    state.classmates = []; save(); renderAll();
+  });
+
+  document.querySelectorAll('[data-amode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.amode === chartMode) return;
+      chartMode = btn.dataset.amode;
+      document.querySelectorAll('[data-amode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var ct = $('chartTitle'); // not present; use overlay title? skip
+      updateLegend();
+      if (window.__chart) window.__chart.rebuild(true);
+    });
+  });
+  $('aBtnResetView').addEventListener('click', function () { if (window.__chart) window.__chart.resetView(); });
+
+  // expose for chart
+  window.__app = {
+    getState: function () { return state; },
+    computeTotals: computeTotals,
+    fmt: fmt,
+    getMode: function () { return chartMode; }
+  };
+
+  // ---------- Chart (lazy) ----------
+  var chartInitialized = false;
+  function initChartIfNeeded() {
+    if (chartInitialized) { if (window.__chart) window.__chart.rebuild(); return; }
+    chartInitialized = true;
+    initChart();
+  }
+
+  async function initChart() {
+    const chartEl = document.getElementById('chart3d');
+    const overlay = document.getElementById('chartOverlay');
+    const tooltip = document.getElementById('tooltip');
+
+    let THREE, OrbitControls, RoundedBoxGeometry;
+    try {
+      THREE = await import('three');
+      ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+      ({ RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js'));
+    } catch (err) {
+      overlay.innerHTML = '<p class="font-bold text-slate-300 text-sm">Grafico 3D non disponibile</p><p class="text-xs max-w-xs">Impossibile caricare la libreria 3D.</p>';
+      overlay.style.display = 'flex';
+      return;
+    }
+
+    const app = window.__app;
+    const COLORS = { target: 0x7c8db5, collected: 0x34d399, missing: 0xfb7185 };
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.domElement.className = 'chart-canvas';
+    chartEl.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 6;
+    controls.maxDistance = 45;
+    controls.maxPolarAngle = Math.PI * 0.495;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    scene.add(new THREE.HemisphereLight(0xdbe7ff, 0x0b1120, 0.55));
+    const key = new THREE.DirectionalLight(0xffffff, 1.7);
+    key.position.set(9, 15, 11);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -22; key.shadow.camera.right = 22;
+    key.shadow.camera.top = 22; key.shadow.camera.bottom = -22;
+    key.shadow.camera.far = 60;
+    key.shadow.bias = -0.0004;
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x7dd3fc, 0.55);
+    rim.position.set(-12, 9, -9);
+    scene.add(rim);
+
+    const grid = new THREE.GridHelper(60, 60, 0x2c3a58, 0x182238);
+    grid.position.y = 0.02;
+    scene.add(grid);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: 0.32 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    let barsGroup = null;
+    const animated = [];
+    let firstBuild = true;
+    let homePos = new THREE.Vector3(0, 9.5, 15.5);
+    let homeTarget = new THREE.Vector3(0, 2.6, 0);
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    renderer.domElement.addEventListener('pointermove', onMove);
+    renderer.domElement.addEventListener('pointerleave', hideTooltip);
+    renderer.domElement.addEventListener('dblclick', resetView);
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function truncate(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function makeBar(height, color, x, z, size) {
+      const h = Math.max(0.06, height);
+      const geo = new RoundedBoxGeometry(size, h, size, 4, Math.min(0.14, size * 0.18));
+      const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.26, metalness: 0.32 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, (h * 0.02) / 2, z);
+      mesh.scale.y = 0.02;
+      mesh.castShadow = true;
+      mesh.userData.finalHeight = h;
+      animated.push(mesh);
+      return mesh;
+    }
+
+    function makeValueSprite(text) {
+      const canvas = document.createElement('canvas');
+      const font = '800 34px Nunito, sans-serif';
+      let ctx = canvas.getContext('2d');
+      ctx.font = font;
+      const w = Math.ceil(ctx.measureText(text).width) + 32;
+      canvas.width = w; canvas.height = 52;
+      ctx = canvas.getContext('2d');
+      ctx.font = font;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(8,12,24,0.78)';
+      roundRect(ctx, 2, 2, w - 4, 48, 14); ctx.fill();
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(text, w / 2, 28);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+      const sp = new THREE.Sprite(mat);
+      sp.scale.set(w * 0.0095, 52 * 0.0095, 1);
+      return sp;
+    }
+
+    function makeFloorLabel(text) {
+      const canvas = document.createElement('canvas');
+      const font = '700 26px Nunito, sans-serif';
+      let ctx = canvas.getContext('2d');
+      ctx.font = font;
+      const w = Math.ceil(ctx.measureText(text).width) + 20;
+      canvas.width = w; canvas.height = 40;
+      ctx = canvas.getContext('2d');
+      ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(226,232,240,0.92)';
+      ctx.fillText(text, w / 2, 20);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.009, 40 * 0.009), mat);
+      plane.rotation.x = -Math.PI / 2;
+      return plane;
+    }
+
+    function disposeDeep(group) {
+      group.traverse(o => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+        }
+      });
+    }
+
+    function onMove(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(barsGroup ? barsGroup.children : [], false)
+        .filter(h => h.object.userData && h.object.userData.label);
+      if (hits.length) {
+        const ud = hits[0].object.userData;
+        tooltip.style.display = 'block';
+        tooltip.innerHTML = '<span class="text-slate-400">' + escapeHtml(ud.label) + '</span><br><span class="font-extrabold text-white">' + escapeHtml(ud.sub) + ': ' + escapeHtml(ud.value) + '</span>';
+        tooltip.style.left = (e.clientX - rect.left + 14) + 'px';
+        tooltip.style.top = (e.clientY - rect.top - 14) + 'px';
+        renderer.domElement.style.cursor = 'pointer';
+      } else {
+        hideTooltip();
+      }
+    }
+    function hideTooltip() {
+      tooltip.style.display = 'none';
+      renderer.domElement.style.cursor = '';
+    }
+
+    function resetView() {
+      camera.position.copy(homePos);
+      controls.target.copy(homeTarget);
+      controls.update();
+    }
+
+    function buildChart(resetCamera) {
+      if (barsGroup) { scene.remove(barsGroup); disposeDeep(barsGroup); }
+      barsGroup = new THREE.Group();
+      scene.add(barsGroup);
+      animated.length = 0;
+      hideTooltip();
+
+      const mode = app.getMode();
+      const classmates = app.getState().classmates;
+      const totals = app.computeTotals();
+
+      if (mode === 'totals') {
+        if (classmates.length === 0) {
+          overlay.style.display = 'flex';
+          homePos = new THREE.Vector3(0, 9.5, 15.5);
+          homeTarget = new THREE.Vector3(0, 2.6, 0);
+        } else {
+          overlay.style.display = 'none';
+          const items = [
+            { label: 'Previsto',  value: totals.target,    color: COLORS.target,   sub: 'Previsto'  },
+            { label: 'Incassato', value: totals.collected, color: COLORS.collected, sub: 'Incassato' },
+            { label: 'Mancante',  value: totals.missing,   color: COLORS.missing,  sub: 'Mancante'  }
+          ];
+          const max = Math.max(items[0].value, items[1].value, items[2].value, 1);
+          items.forEach((it, i) => {
+            const x = (i - 1) * 3.1;
+            const h = (it.value / max) * 6;
+            const bar = makeBar(h, it.color, x, 0, 1.7);
+            bar.userData.label = it.label;
+            bar.userData.sub = it.sub;
+            bar.userData.value = app.fmt(it.value);
+            barsGroup.add(bar);
+            const sprite = makeValueSprite(app.fmt(it.value));
+            sprite.position.set(x, Math.max(h, 0.06) + 0.85, 0);
+            barsGroup.add(sprite);
+            const label = makeFloorLabel(it.label);
+            label.position.set(x, 0.04, 1.5);
+            barsGroup.add(label);
+          });
+          homePos = new THREE.Vector3(0, 9.5, 15.5);
+          homeTarget = new THREE.Vector3(0, 2.6, 0);
+        }
+      } else {
+        const n = classmates.length;
+        if (n === 0) {
+          overlay.style.display = 'flex';
+          homePos = new THREE.Vector3(0, 9.5, 15.5);
+          homeTarget = new THREE.Vector3(0, 2.6, 0);
+        } else {
+          overlay.style.display = 'none';
+          const max = Math.max.apply(null, classmates.map(c => c.target).concat([1]));
+          const spacing = 2.35;
+          const totalW = (n - 1) * spacing;
+          classmates.forEach((c, i) => {
+            const x = -totalW / 2 + i * spacing;
+            const tH = (c.target / max) * 6;
+            const cH = (c.collected / max) * 6;
+            const tBar = makeBar(tH, 0x64748b, x - 0.52, 0, 0.82);
+            tBar.userData.label = c.name; tBar.userData.sub = 'Previsto'; tBar.userData.value = app.fmt(c.target);
+            const cBar = makeBar(cH, COLORS.collected, x + 0.52, 0, 0.82);
+            cBar.userData.label = c.name; cBar.userData.sub = 'Incassato'; cBar.userData.value = app.fmt(c.collected);
+            barsGroup.add(tBar, cBar);
+            const label = makeFloorLabel(truncate(c.name, 15));
+            label.position.set(x, 0.04, 1.25);
+            barsGroup.add(label);
+          });
+          homePos = new THREE.Vector3(0, 8.5 + Math.min(n * 0.22, 5), 12 + Math.min(n * 0.9, 12));
+          homeTarget = new THREE.Vector3(0, 2.3, 0);
+        }
+      }
+
+      if (resetCamera || firstBuild) {
+        camera.position.copy(homePos);
+        controls.target.copy(homeTarget);
+        firstBuild = false;
+      }
+      controls.update();
+    }
+
+    function resize() {
+      const w = chartEl.clientWidth, h = chartEl.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      for (const b of animated) {
+        if (Math.abs(1 - b.scale.y) > 0.002) {
+          b.scale.y += (1 - b.scale.y) * 0.12;
+          b.position.y = (b.userData.finalHeight * b.scale.y) / 2;
+        }
+      }
+      renderer.render(scene, camera);
+    }
+
+    window.__chart = {
+      rebuild: function (resetCamera) { buildChart(!!resetCamera); },
+      resetView: resetView
+    };
+
+    new ResizeObserver(resize).observe(chartEl);
+    resize();
+    buildChart(true);
+    animate();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => buildChart(false));
+    }
+  }
+
+  // ---------- Init ----------
+  renderAll();
+  showStep(0);
+  showFunnel();
+})();
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+</body>
+</html>
